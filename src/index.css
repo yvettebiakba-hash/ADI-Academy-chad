@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Animation mot par mot */
+@keyframes wordFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wordFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+
+.animate-word {
+  animation: wordFade 0.6s ease forwards;
+}
+
+
+.animate-word {
+  animation: wordFade 0.6s ease forwards;
+}
+
+.animate-word {
+  animation: wordFade 0.6s ease forwards;
+}
+
+/* Animated orange contour only (no fill) */
+.card-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.card-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: 0.75rem;
+  background: linear-gradient(90deg, #f9a825, #ffbf00, #f9a825);
+  background-size: 200% 200%;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: borderShift 3s linear infinite;
+  z-index: -1;
+}
+
+@keyframes borderShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Défilement fluide */
+html {
+  scroll-behavior: smooth;
+}
